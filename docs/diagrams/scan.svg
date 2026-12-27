@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="292" viewBox="0 0 1080 292">
+<title>Automatic scan sequence</title>
+<rect width="1080" height="292" fill="#f6f9fc" rx="18"/>
+<text x="36" y="47" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#112a40" font-weight="700" text-anchor="start">One scan, eight states</text>
+<text x="1040" y="46" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#007970" font-weight="700" text-anchor="end">Reset or AUTO</text>
+<rect x="34" y="78" width="176" height="90" rx="10" fill="#ffffff" stroke="#c8d9e5" stroke-width="2"/>
+<text x="122" y="114" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#112a40" font-weight="700" text-anchor="middle">Set relays</text>
+<text x="122" y="145" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#486379" font-weight="400" text-anchor="middle">State 0 to 7</text>
+<path d="M211 123h28m-8 -6l8 6-8 6" fill="none" stroke="#007970" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="243" y="78" width="176" height="90" rx="10" fill="#ffffff" stroke="#c8d9e5" stroke-width="2"/>
+<text x="331" y="114" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#112a40" font-weight="700" text-anchor="middle">Let relays settle</text>
+<text x="331" y="145" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#486379" font-weight="400" text-anchor="middle">15 ms</text>
+<path d="M420 123h28m-8 -6l8 6-8 6" fill="none" stroke="#007970" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="452" y="78" width="176" height="90" rx="10" fill="#ffffff" stroke="#c8d9e5" stroke-width="2"/>
+<text x="540" y="114" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#112a40" font-weight="700" text-anchor="middle">Wait for RF</text>
+<text x="540" y="145" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#486379" font-weight="400" text-anchor="middle">5 ms</text>
+<path d="M629 123h28m-8 -6l8 6-8 6" fill="none" stroke="#007970" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="661" y="78" width="176" height="90" rx="10" fill="#ffffff" stroke="#c8d9e5" stroke-width="2"/>
+<text x="749" y="114" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#112a40" font-weight="700" text-anchor="middle">Read ADC0</text>
+<text x="749" y="145" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#486379" font-weight="400" text-anchor="middle">16 samples</text>
+<path d="M838 123h28m-8 -6l8 6-8 6" fill="none" stroke="#007970" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="870" y="78" width="176" height="90" rx="10" fill="#ffffff" stroke="#c8d9e5" stroke-width="2"/>
+<text x="958" y="114" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#112a40" font-weight="700" text-anchor="middle">Compare mean</text>
+<text x="958" y="145" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#486379" font-weight="400" text-anchor="middle">Keep highest</text>
+<path d="M958 168V210H122V174m-6 8l6 -8 6 8" fill="none" stroke="#007970" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="394" y="189" width="292" height="40" rx="10" fill="#f6f9fc" stroke="none" stroke-width="2"/>
+<text x="540" y="217" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#007970" font-weight="700" text-anchor="middle">Repeat for the next state</text>
+<text x="540" y="264" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#112a40" font-weight="700" text-anchor="middle">After state 7, apply the winning state and hold it.</text>
+</svg>

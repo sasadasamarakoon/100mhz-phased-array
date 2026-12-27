@@ -1,24 +1,22 @@
-﻿# 100 MHz two-element phased array
+# 100 MHz two-element phased array
 
 [Build and operation manual (PDF)](docs/manual.pdf) · [Design presentation (PPTX)](docs/project.pptx) · [AVR firmware](firmware/main.c)
 
 Three relays switch coaxial delay lines to change the relative phase between two antenna elements. On power-up, an ATmega328P tries all eight relay combinations and holds the one with the highest average received signal strength (RSSI). A push button or serial command lets you compare states manually.
 
-```mermaid
-flowchart LR
-    B[Push button] --> C[ATmega328P]
-    T[Serial terminal] <--> C
-    C -->|PD2 to PD4| R[Three relays]
-    R --> D[Coaxial delay lines]
-    D -->|Combined receive signal| RX[Receiver]
-    RX -->|Analog RSSI on ADC0| C
-```
+![Two dipoles feed a combiner and receiver. The controller reads RSSI and switches the delay network.](docs/diagrams/receive-path.svg)
+
+The diagram shows the receive path conceptually. One dipole serves as the phase reference. Switching coaxial delay into the other path changes how the signals add at the combiner.
 
 ## Run a receive scan
 
 Connect the receiver's analog RSSI output to **PC0 / ADC0**. The firmware assumes higher voltage means a stronger signal and uses an external ADC reference. Check the board's AREF wiring and effective CPU clock before testing.
 
-Open a serial terminal at **9600 baud, 8N1** and reset the controller. Each state gets 15 ms for relay settling and 5 ms for RF settling. The controller then averages 16 ADC readings. The lowest state number wins a tie.
+Open a serial terminal at **9600 baud, 8N1** and reset the controller. The terminal prints a reading for each state, followed by the winning state. If two readings tie for the highest average, the lower state number wins.
+
+![For each state, wait 15 ms for the relays and 5 ms for RF, then average 16 ADC samples and compare with the best reading.](docs/diagrams/scan.svg)
+
+### Serial commands and button
 
 | Input | Result |
 | --- | --- |
@@ -29,9 +27,11 @@ Open a serial terminal at **9600 baud, 8N1** and reset the controller. Each stat
 
 Commands accept upper or lower case and end with CR or LF. Wait for a scan to finish before sending the next command. RSSI values are raw ADC counts. The controller holds its selection until another command, button press or reset.
 
-### Reading a relay state
+## Reading a relay state
 
 The state number is a three-bit mask. Add the weights of the active relays to get the state number.
+
+![Relay outputs for states 0 through 7, highlighting state 5 with R1 and R3 on.](docs/diagrams/relay-states.svg)
 
 | Relay | Output | Weight |
 | --- | --- | ---: |
@@ -39,7 +39,21 @@ The state number is a three-bit mask. Add the weights of the active relays to ge
 | R2 | PD3 | 2 |
 | R3 | PD4 | 4 |
 
-For example, sending `5` activates R1 and R3 and leaves R2 off. The installed cable lengths determine the phase shift. The state number alone does not specify a beam angle.
+For example, sending `5` activates R1 and R3 and leaves R2 off. In the [firmware](firmware/main.c), the three bits map to PD2 through PD4. Use this mapping when checking the board. The beam directions listed on slide 10 depend on the physical feed network and antenna spacing.
+
+## How phase changes the pattern
+
+With two equally driven elements spaced a quarter wavelength apart, changing the relative phase shifts the peak from broadside toward the array axis. At 100 MHz, this example spacing is about 75 cm.
+
+![Ideal array power at relative phases of 0, minus 45 and minus 90 degrees. The peak moves from broadside toward the right along the array axis.](docs/diagrams/array-factor.svg)
+
+These theoretical plots use the array factor from slide 5 of the [design presentation](docs/project.pptx). The radius is normalized power on a linear scale. The angle θ starts at 0° along the array axis, and δ is the relative feed phase.
+
+$$
+P(\theta) = \cos^2\!\left(\frac{(\pi/2)\cos\theta + \delta}{2}\right)
+$$
+
+The model assumes isotropic elements and omits the dipole pattern, cable losses and mutual coupling. To associate a relay state with a direction, measure the response of the assembled array.
 
 ## Build the firmware
 

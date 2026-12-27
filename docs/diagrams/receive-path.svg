@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="438" viewBox="0 0 1080 438">
+<title>Receive paths and RSSI feedback</title>
+<rect width="1080" height="438" fill="#0c2136" rx="18"/>
+<text x="39" y="48" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#ffffff" font-weight="700" text-anchor="start">Receive signal path</text>
+<path d="M644 40h24" fill="none" stroke="#5aead1" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="678" y="47" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#ffffff" font-weight="400" text-anchor="start">RF</text>
+<path d="M747 40h24" fill="none" stroke="#ffca7c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="781" y="47" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#ffffff" font-weight="400" text-anchor="start">RSSI</text>
+<path d="M869 40h24" fill="none" stroke="#a3baff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="903" y="47" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#ffffff" font-weight="400" text-anchor="start">Relay control</text>
+<path d="M80 81v43m0 22v43" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80" cy="135" r="7" fill="#5aead1" stroke="none" stroke-width="2"/>
+<text x="40" y="142" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#b7cede" font-weight="700" text-anchor="middle">A</text>
+<path d="M89 135H164" fill="none" stroke="#5aead1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M80 237v43m0 22v43" fill="none" stroke="#ffffff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80" cy="291" r="7" fill="#5aead1" stroke="none" stroke-width="2"/>
+<text x="40" y="298" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#b7cede" font-weight="700" text-anchor="middle">B</text>
+<path d="M89 291H164" fill="none" stroke="#5aead1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="164" y="94" width="244" height="82" rx="10" fill="#173750" stroke="#365774" stroke-width="2"/>
+<text x="286.0" y="129" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#ffffff" font-weight="700" text-anchor="middle">Reference path</text>
+<text x="286.0" y="157" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#b7cede" font-weight="400" text-anchor="middle">Dipole A</text>
+<rect x="164" y="250" width="244" height="82" rx="10" fill="#173750" stroke="#365774" stroke-width="2"/>
+<text x="286.0" y="285" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#ffffff" font-weight="700" text-anchor="middle">Switched delay</text>
+<text x="286.0" y="313" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#b7cede" font-weight="400" text-anchor="middle">Dipole B  /  R1–R3</text>
+<path d="M408 135H454V173H506M408 291H454V226H506" fill="none" stroke="#5aead1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M496 166l10 7-10 7" fill="none" stroke="#5aead1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M496 219l10 7-10 7" fill="none" stroke="#5aead1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="511" y="142" width="188" height="116" rx="10" fill="#173750" stroke="#365774" stroke-width="2"/>
+<text x="605" y="193" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#ffffff" font-weight="700" text-anchor="middle">Combiner</text>
+<text x="605" y="224" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#b7cede" font-weight="400" text-anchor="middle">Two inputs</text>
+<path d="M699 200H775m-10 -7l10 7-10 7" fill="none" stroke="#5aead1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="779" y="159" width="260" height="82" rx="10" fill="#173750" stroke="#365774" stroke-width="2"/>
+<text x="909.0" y="194" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#ffffff" font-weight="700" text-anchor="middle">Receiver</text>
+<text x="909.0" y="222" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#b7cede" font-weight="400" text-anchor="middle">Analog RSSI output</text>
+<rect x="481" y="322" width="248" height="82" rx="10" fill="#173750" stroke="#365774" stroke-width="2"/>
+<text x="605.0" y="357" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#ffffff" font-weight="700" text-anchor="middle">ATmega328P</text>
+<text x="605.0" y="385" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#b7cede" font-weight="400" text-anchor="middle">Scan and select</text>
+<path d="M909 241V363H733m10 -7l-10 7 10 7" fill="none" stroke="#ffca7c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="817" y="350" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#ffca7c" font-weight="700" text-anchor="middle">PC0 / ADC0</text>
+<path d="M481 363H285V335m-7 10l7 -10 7 10" fill="none" stroke="#a3baff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="382" y="392" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#a3baff" font-weight="700" text-anchor="middle">PD2–PD4</text>
+</svg>
